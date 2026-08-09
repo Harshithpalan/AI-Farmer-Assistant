@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Farmer Assistant | किसान सहायक</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Language Selector -->
+    <div class="language-selector">
+        <select id="languageSelect">
+            <option value="en">English</option>
+            <option value="hi">हिन्दी (Hindi)</option>
+            <option value="te">తెలుగు (Telugu)</option>
+            <option value="ta">தமிழ் (Tamil)</option>
+            <option value="kn">ಕನ್ನಡ (Kannada)</option>
+            <option value="ml">മലയാളം (Malayalam)</option>
+            <option value="mr">मराठी (Marathi)</option>
+            <option value="gu">ગુજરાતી (Gujarati)</option>
+            <option value="bn">বাংলা (Bengali)</option>
+            <option value="pa">ਪੰਜਾਬੀ (Punjabi)</option>
+            <option value="or">ଓଡ଼ିଆ (Odia)</option>
+        </select>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-seedling"></i>
+                <h1 data-i18n="appTitle">AI Farmer Assistant</h1>
+            </div>
+            <nav class="nav">
+                <a href="#home" class="nav-link active" data-i18n="navHome">Home</a>
+                <a href="#disease" class="nav-link" data-i18n="navDisease">Disease Detection</a>
+                <a href="#weather" class="nav-link" data-i18n="navWeather">Weather</a>
+                <a href="#fertilizer" class="nav-link" data-i18n="navFertilizer">Fertilizer</a>
+                <a href="#contact" class="nav-link" data-i18n="navContact">Contact</a>
+            </nav>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h2 data-i18n="heroTitle">Smart Farming Solutions</h2>
+            <p data-i18n="heroSubtitle">AI-powered assistant for modern farmers. Detect crop diseases, get weather updates, and optimize fertilizer usage.</p>
+            <div class="hero-stats">
+                <div class="stat">
+                    <i class="fas fa-leaf"></i>
+                    <span data-i18n="statDiseases">50+ Diseases</span>
+                </div>
+                <div class="stat">
+                    <i class="fas fa-cloud-sun"></i>
+                    <span data-i18n="statWeather">Real-time Weather</span>
+                </div>
+                <div class="stat">
+                    <i class="fas fa-flask"></i>
+                    <span data-i18n="statFertilizer">Smart Fertilizer Guide</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Disease Detection Section -->
+    <section id="disease" class="section disease-section">
+        <div class="container">
+            <h2 class="section-title" data-i18n="diseaseTitle">
+                <i class="fas fa-search"></i>
+                <span data-i18n="diseaseTitleText">Crop Disease Detection</span>
+            </h2>
+            <p class="section-subtitle" data-i18n="diseaseSubtitle">Upload a photo of your crop to identify diseases and get treatment recommendations</p>
+            
+            <div class="upload-area" id="uploadArea">
+                <div class="upload-content">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <h3 data-i18n="uploadTitle">Drag & Drop or Click to Upload</h3>
+                    <p data-i18n="uploadSubtitle">Supports JPG, PNG, WEBP (Max 10MB)</p>
+                    <input type="file" id="fileInput" accept="image/*" hidden>
+                    <button class="btn btn-primary" id="uploadBtn" data-i18n="uploadBtn">Choose Photo</button>
+                </div>
+            </div>
+
+            <div class="preview-area" id="previewArea" style="display: none;">
+                <img id="previewImage" src="" alt="Preview">
+                <button class="btn btn-secondary" id="analyzeBtn" data-i18n="analyzeBtn">
+                    <i class="fas fa-microscope"></i> Analyze Disease
+                </button>
+                <button class="btn btn-outline" id="clearBtn" data-i18n="clearBtn">Clear</button>
+            </div>
+
+            <div class="result-area" id="resultArea" style="display: none;">
+                <div class="result-card">
+                    <div class="result-header">
+                        <i class="fas fa-check-circle"></i>
+                        <h3 data-i18n="resultTitle">Analysis Complete</h3>
+                    </div>
+                    <div class="result-body">
+                        <div class="result-info">
+                            <h4 data-i18n="detectedDisease">Detected Disease:</h4>
+                            <p id="diseaseName" class="disease-name">-</p>
+                        </div>
+                        <div class="result-info">
+                            <h4 data-i18n="severity">Severity:</h4>
+                            <div class="severity-bar">
+                                <div class="severity-fill" id="severityFill"></div>
+                            </div>
+                            <span id="severityText">-</span>
+                        </div>
+                        <div class="result-info">
+                            <h4 data-i18n="description">Description:</h4>
+                            <p id="diseaseDescription">-</p>
+                        </div>
+                        <div class="result-info">
+                            <h4 data-i18n="symptoms">Symptoms:</h4>
+                            <ul id="symptomsList"></ul>
+                        </div>
+                        <div class="result-info">
+                            <h4 data-i18n="treatment">Treatment:</h4>
+                            <ul id="treatmentList"></ul>
+                        </div>
+                        <div class="result-info">
+                            <h4 data-i18n="prevention">Prevention:</h4>
+                            <ul id="preventionList"></ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Weather Section -->
+    <section id="weather" class="section weather-section">
+        <div class="container">
+            <h2 class="section-title" data-i18n="weatherTitle">
+                <i class="fas fa-cloud-sun"></i>
+                <span data-i18n="weatherTitleText">Weather & Farming Recommendations</span>
+            </h2>
+            <p class="section-subtitle" data-i18n="weatherSubtitle">Get location-based weather data and farming advice</p>
+
+            <div class="weather-search">
+                <div class="search-box">
+                    <input type="text" id="cityInput" placeholder="Enter city name..." data-i18n-placeholder="cityPlaceholder">
+                    <button class="btn btn-primary" id="searchWeatherBtn">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+                <button class="btn btn-outline" id="getLocationBtn">
+                    <i class="fas fa-map-marker-alt"></i> <span data-i18n="useLocation">Use My Location</span>
+                </button>
+            </div>
+
+            <div class="weather-display" id="weatherDisplay" style="display: none;">
+                <div class="current-weather">
+                    <div class="weather-main">
+                        <img id="weatherIcon" src="" alt="Weather">
+                        <div class="temp">
+                            <span id="temperature">-</span>°C
+                        </div>
+                        <p id="weatherDesc" class="weather-desc">-</p>
+                    </div>
+                    <div class="weather-details">
+                        <div class="detail">
+                            <i class="fas fa-tint"></i>
+                            <span data-i18n="humidity">Humidity:</span>
+                            <span id="humidity">-</span>
+                        </div>
+                        <div class="detail">
+                            <i class="fas fa-wind"></i>
+                            <span data-i18n="wind">Wind:</span>
+                            <span id="wind">-</span>
+                        </div>
+                        <div class="detail">
+                            <i class="fas fa-tachometer-alt"></i>
+                            <span data-i18n="pressure">Pressure:</span>
+                            <span id="pressure">-</span>
+                        </div>
+                        <div class="detail">
+                            <i class="fas fa-eye"></i>
+                            <span data-i18n="visibility">Visibility:</span>
+                            <span id="visibility">-</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="farming-advice">
+                    <h3><i class="fas fa-tractor"></i> <span data-i18n="farmingAdvice">Farming Recommendations</span></h3>
+                    <div class="advice-cards" id="adviceCards">
+                        <!-- Advice cards will be inserted here -->
+                    </div>
+                </div>
+
+                <div class="forecast" id="forecast" style="display: none;">
+                    <h3><i class="fas fa-calendar-alt"></i> <span data-i18n="forecast">5-Day Forecast</span></h3>
+                    <div class="forecast-cards" id="forecastCards">
+                        <!-- Forecast cards will be inserted here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fertilizer Section -->
+    <section id="fertilizer" class="section fertilizer-section">
+        <div class="container">
+            <h2 class="section-title" data-i18n="fertilizerTitle">
+                <i class="fas fa-flask"></i>
+                <span data-i18n="fertilizerTitleText">Smart Fertilizer Guide</span>
+            </h2>
+            <p class="section-subtitle" data-i18n="fertilizerSubtitle">Get personalized fertilizer recommendations for your crops</p>
+
+            <div class="fertilizer-form">
+                <div class="form-group">
+                    <label data-i18n="selectCrop">Select Crop:</label>
+                    <select id="cropSelect">
+                        <option value="" data-i18n="selectCropOption">-- Select Crop --</option>
+                        <option value="rice">Rice / चावल</option>
+                        <option value="wheat">Wheat / गेहूं</option>
+                        <option value="maize">Maize / मक्का</option>
+                        <option value="cotton">Cotton / कपास</option>
+                        <option value="sugarcane">Sugarcane / गन्ना</option>
+                        <option value="potato">Potato / आलू</option>
+                        <option value="tomato">Tomato / टमाटर</option>
+                        <option value="onion">Onion / प्याज</option>
+                        <option value="soybean">Soybean / सोयाबीन</option>
+                        <option value="groundnut">Groundnut / मूंगफली</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label data-i18n="soilType">Soil Type:</label>
+                    <select id="soilSelect">
+                        <option value="" data-i18n="selectSoilOption">-- Select Soil Type --</option>
+                        <option value="clay">Clay / चिकनी मिट्टी</option>
+                        <option value="sandy">Sandy / रेतीली मिट्टी</option>
+                        <option value="loamy">Loamy / दोमट मिट्टी</option>
+                        <option value="silt">Silt / गाद वाली मिट्टी</option>
+                        <option value="peat">Peat / पीट मिट्टी</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label data-i18n="landArea">Land Area (acres):</label>
+                    <input type="number" id="areaInput" placeholder="Enter area" min="0.1" step="0.1">
+                </div>
+                <button class="btn btn-primary" id="calculateBtn" data-i18n="calculateBtn">
+                    <i class="fas fa-calculator"></i> Calculate Fertilizer
+                </button>
+            </div>
+
+            <div class="fertilizer-result" id="fertilizerResult" style="display: none;">
+                <div class="result-card">
+                    <div class="result-header">
+                        <i class="fas fa-leaf"></i>
+                        <h3 data-i18n="fertilizerRecommendation">Fertilizer Recommendation</h3>
+                    </div>
+                    <div class="result-body">
+                        <div class="nutrient-grid">
+                            <div class="nutrient-card nitrogen">
+                                <div class="nutrient-icon">N</div>
+                                <h4>Nitrogen (N)</h4>
+                                <p id="nitrogenAmount">-</p>
+                                <span class="nutrient-unit">kg/acre</span>
+                            </div>
+                            <div class="nutrient-card phosphorus">
+                                <div class="nutrient-icon">P</div>
+                                <h4>Phosphorus (P₂O₅)</h4>
+                                <p id="phosphorusAmount">-</p>
+                                <span class="nutrient-unit">kg/acre</span>
+                            </div>
+                            <div class="nutrient-card potassium">
+                                <div class="nutrient-icon">K</div>
+                                <h4>Potassium (K₂O)</h4>
+                                <p id="potassiumAmount">-</p>
+                                <span class="nutrient-unit">kg/acre</span>
+                            </div>
+                        </div>
+                        <div class="fertilizer-products">
+                            <h4 data-i18n="recommendedProducts">Recommended Products:</h4>
+                            <div id="productList"></div>
+                        </div>
+                        <div class="application-guide">
+                            <h4 data-i18n="applicationGuide">Application Guide:</h4>
+                            <ul id="applicationGuide"></ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section contact-section">
+        <div class="container">
+            <h2 class="section-title" data-i18n="contactTitle">
+                <i class="fas fa-phone"></i>
+                <span data-i18n="contactTitleText">Contact Agricultural Expert</span>
+            </h2>
+            <p class="section-subtitle" data-i18n="contactSubtitle">Connect with local agricultural officers and experts</p>
+
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <i class="fas fa-hospital"></i>
+                    </div>
+                    <h3 data-i18n="kisanCallCenter">Kisan Call Center</h3>
+                    <a href="tel:18001801551" class="contact-number">1800-180-1551</a>
+                    <p data-i18n="kisanCallDesc">24/7 Toll-Free Helpline</p>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <h3 data-i18n="agriExpert">Agricultural Expert</h3>
+                    <a href="tel:1800110001" class="contact-number">1800-110-001</a>
+                    <p data-i18n="agriExpertDesc">Extension Services</p>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <i class="fas fa-tractor"></i>
+                    </div>
+                    <h3 data-i18n="soilTesting">Soil Testing Lab</h3>
+                    <a href="tel:01123380101" class="contact-number">011-2338-0101</a>
+                    <p data-i18n="soilTestingDesc">Soil Health Card</p>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <i class="fas fa-phone-volume"></i>
+                    </div>
+                    <h3 data-i18n="weatherInfo">Weather Info</h3>
+                    <a href="tel:01124632463" class="contact-number">011-2463-2463</a>
+                    <p data-i18n="weatherInfoDesc">IMD Weather Advisory</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <i class="fas fa-seedling"></i>
+                    <h3>AI Farmer Assistant</h3>
+                    <p data-i18n="footerDesc">Empowering farmers with AI-driven solutions for sustainable agriculture.</p>
+                </div>
+                <div class="footer-links">
+                    <h4 data-i18n="quickLinks">Quick Links</h4>
+                    <a href="#home" data-i18n="navHome">Home</a>
+                    <a href="#disease" data-i18n="navDisease">Disease Detection</a>
+                    <a href="#weather" data-i18n="navWeather">Weather</a>
+                    <a href="#fertilizer" data-i18n="navFertilizer">Fertilizer</a>
+                </div>
+                <div class="footer-social">
+                    <h4 data-i18n="followUs">Follow Us</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 AI Farmer Assistant. <span data-i18n="footerRights">All rights reserved.</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay" style="display: none;">
+        <div class="spinner"></div>
+        <p id="loadingText" data-i18n="analyzing">Analyzing...</p>
+    </div>
+
+    <!-- Scripts -->
+    <script src="language.js"></script>
+    <script src="disease.js"></script>
+    <script src="weather.js"></script>
+    <script src="fertilizer.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
